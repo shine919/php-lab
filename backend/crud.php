@@ -1,6 +1,6 @@
 <?php
 include 'db_con.php';
-include 'helper.php';
+
 function get_user_by_uid(){
     try {
 
