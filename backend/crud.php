@@ -85,7 +85,11 @@ function add_project(){
             if (!is_dir($upload_dir)) {
                 mkdir($upload_dir, 0755, true);
             }
+            $allowedTypes = ['jpeg', 'png'];
             $ext = pathinfo($_FILES['project-image']['name'], PATHINFO_EXTENSION);
+            if(!in_array($ext, $allowedTypes)){
+                exit;
+            }
             $filename = 'projects-avatars/' . $new_id . '-avatar'. '.' .$ext;
             move_uploaded_file($_FILES['project-image']['tmp_name'], ('../' . $filename));
             $query = "UPDATE projects SET image_url=:image_url WHERE id=:id";
