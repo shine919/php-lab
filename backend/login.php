@@ -30,9 +30,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($user && password_verify($password, $user['password_hash'])) {
             $data_string = $user['id'];
+            $user_agent = $_SERVER['HTTP_USER_AGENT'];
             $encoded_data = encode_data($data_string);
-            $stmt = $pdo->prepare("UPDATE users SET session_id = ? WHERE id = ?");
-            $stmt->execute([$encoded_data, $user['id']]);
+            $stmt = $pdo->prepare("UPDATE users SET session_id =:session_id,user_agent =:user_agent WHERE id = :id");
+            $stmt->execute(['session_id'=>$encoded_data,'user_agent'=>$user_agent,'id'=> $user['id']]);
             $_SESSION['uid'] = $encoded_data;
             header('Location: ../index.php');
             exit;
