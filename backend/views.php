@@ -40,7 +40,11 @@ function edit_profile() {
         if (!is_dir($upload_dir)) {
             mkdir($upload_dir, 0755, true);
         }
+        $allowedTypes = ['jpeg', 'png'];
         $ext = pathinfo($_FILES['avatar']['name'], PATHINFO_EXTENSION);
+        if(!in_array($ext, $allowedTypes)){
+            exit;
+        }
         $filename = 'users-avatars/' . $user['username'] . '-avatar'. '.' .$ext;
         move_uploaded_file($_FILES['avatar']['tmp_name'], ('../' . $filename));
         $params[] = "profile_image=:profile_image";
