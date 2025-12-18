@@ -48,7 +48,7 @@ include 'header.php'
                 <?php if($user_arr['first_name'] and $user_arr['last_name']): ?>
                 <h2><?php echo htmlspecialchars($user_arr['first_name'] .' '. $user_arr['last_name']) ?></h2>
                 <?php elseif($user_arr['first_name']): ?>
-                    <h2><?php  echo htmlspecialchars($user_arr['first name']) ?></h2>
+                    <h2><?php  echo htmlspecialchars($user_arr['first_name']) ?></h2>
                 <?php else: ?>
                     <h2><?php echo htmlspecialchars($user_arr['username']) ?></h2>
                 <?php endif; ?>
